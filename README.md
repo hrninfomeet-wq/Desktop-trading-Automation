@@ -26,6 +26,8 @@ Backend health check:
 http://127.0.0.1:8000/api/health
 ```
 
+Opening `http://127.0.0.1:8000/` in Chrome now shows a small API status/help response. The trading dashboard itself is the frontend URL below.
+
 ## Run Frontend
 
 Open a second terminal:

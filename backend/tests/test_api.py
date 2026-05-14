@@ -3,6 +3,19 @@ from fastapi.testclient import TestClient
 from app.main import create_app
 
 
+def test_backend_root_explains_available_browser_routes(tmp_path):
+    app = create_app(database_url=f"sqlite:///{tmp_path / 'root.db'}")
+    client = TestClient(app)
+
+    root = client.get("/")
+
+    assert root.status_code == 200
+    assert root.json()["app"] == "Local AI Trading Workstation API"
+    assert root.json()["health_url"] == "/api/health"
+    assert root.json()["docs_url"] == "/docs"
+    assert root.json()["live_execution_enabled"] is False
+
+
 def test_api_health_market_and_openalgo_disabled_status(tmp_path):
     app = create_app(database_url=f"sqlite:///{tmp_path / 'api.db'}")
     client = TestClient(app)

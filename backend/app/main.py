@@ -53,6 +53,18 @@ def create_app(database_url: str = "sqlite:///./workstation.db") -> FastAPI:
         allow_headers=["*"],
     )
 
+    @app.get("/")
+    def root() -> dict:
+        return {
+            "app": "Local AI Trading Workstation API",
+            "message": "Backend is running. Open the frontend at http://127.0.0.1:5173 or use the API routes below.",
+            "health_url": "/api/health",
+            "docs_url": "/docs",
+            "tickers_url": "/api/market/tickers",
+            "sentiment_url": "/api/market/sentiment",
+            "live_execution_enabled": False,
+        }
+
     @app.get("/api/health")
     def health() -> dict:
         return {
